@@ -61,7 +61,6 @@ struct HomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 24) {
                         header
-
                         providerButton
 
                         if let featured = series.first(where: {
@@ -97,14 +96,16 @@ struct HomeView: View {
                         stats
                     }
                     .padding(.horizontal, horizontalPadding)
-                    .padding(.top, 12)
-                    .padding(.bottom, 35)
+                    .padding(.top, 18)
+                    .padding(.bottom, 30)
                     .frame(maxWidth: 650)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: geometry.size.height, alignment: .top)
                 }
-                .background(backgroundColor.ignoresSafeArea())
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                .background(backgroundColor)
             }
+            .background(backgroundColor)
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showingAdd) {
                 AddSeriesView()
@@ -177,20 +178,21 @@ struct HomeView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .center) {
-            VStack(alignment: .leading, spacing: 4) {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 5) {
                 Text("WATCHLIST")
                     .font(.system(size: 12, weight: .heavy, design: .rounded))
                     .tracking(3)
                     .foregroundStyle(.red)
 
                 Text("Tu universo de series")
-                    .font(.largeTitle.bold())
+                    .font(.system(size: 30, weight: .bold))
                     .minimumScaleFactor(0.75)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
-            Spacer(minLength: 8)
+            Spacer(minLength: 4)
 
             Button {
                 showingSettings = true
@@ -198,10 +200,14 @@ struct HomeView: View {
                 Image(systemName: "gearshape.fill")
                     .font(.title3)
                     .foregroundStyle(.white)
-                    .frame(width: 42, height: 42)
-                    .background(.white.opacity(0.10), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .background(
+                        .white.opacity(0.10),
+                        in: Circle()
+                    )
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func continueWatching(_ item: TVSeries) -> some View {
@@ -263,6 +269,7 @@ struct HomeView: View {
 
             Text("Tu próxima maratón empieza aquí")
                 .font(.headline)
+                .multilineTextAlignment(.center)
 
             Text("Añade una serie para organizar temporadas, capítulos y progreso.")
                 .font(.subheadline)
